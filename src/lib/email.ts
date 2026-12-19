@@ -119,9 +119,7 @@ ${categoryBreakdown}
 Order of operations: ${orderOfOps}
 
 — Conor
-binmucker.com
-
-P.S. I keep a short list of tools I actually use (with disclosure) at binmucker.com/stack?utm_source=binmucker&utm_medium=email&utm_campaign=audit_results — only if useful.`;
+binmucker.com`;
 
   try {
     await client.emails.send({
