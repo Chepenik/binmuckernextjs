@@ -27,6 +27,16 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Posts outside the prerendered set are read from disk on their first visit.
+  outputFileTracingIncludes: {
+    '/blog/daily/*': ['./content/writing/**/*.json'],
+  },
+  async redirects() {
+    return [
+      { source: '/blog/daily', destination: '/blog', permanent: true },
+      { source: '/blog/daily/page/1', destination: '/blog', permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

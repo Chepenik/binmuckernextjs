@@ -76,9 +76,9 @@ export default function AboutPage() {
               <Link href="/#directory" className="home-primary-button">
                 Explore the projects <ArrowRight size={17} aria-hidden="true" />
               </Link>
-              <a href="https://medium.com/@chepenikconor" target="_blank" rel="noopener noreferrer" className="home-secondary-button">
+              <Link href="/blog" className="home-secondary-button">
                 Read the daily writing
-              </a>
+              </Link>
             </div>
           </section>
 
@@ -94,6 +94,12 @@ export default function AboutPage() {
                   I committed to writing every day, whether I felt inspired or not. That practice
                   became the foundation for the tools, books, experiments, and ideas collected here.
                   Writing forces clarity; building tests whether the clarity survives contact with reality.
+                </p>
+                <p>
+                  New posts go up on{' '}
+                  <a href="https://medium.com/@chepenikconor" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Medium</a>{' '}
+                  first. The archive lives <Link href="/blog" className="underline underline-offset-4">here</Link> and on{' '}
+                  <a href="https://chepsblog.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Chep&apos;s Blog</a>.
                 </p>
                 <p>
                   My interest in Bitcoin grew from curiosity into a wider exploration of sound money,

@@ -91,16 +91,16 @@ const hubLinks: HubLink[] = [
     icon: Brain,
   },
   {
-    title: 'Daily writing on Medium',
-    description: 'Notes on Bitcoin, building, health, family, and the lessons I keep relearning.',
-    href: 'https://medium.com/@chepenikconor',
+    title: "Chep's Blog",
+    description: 'The daily writing archive: Bitcoin, building, health, family, and the lessons I keep relearning.',
+    href: 'https://chepsblog.com',
     category: 'Writing',
     label: 'Daily',
     icon: PenLine,
   },
   {
     title: 'The Binmucker Blog',
-    description: 'Longer essays and references, without a paywall or an algorithm in the way.',
+    description: 'Essays and every daily post, searchable, without a paywall or an algorithm in the way.',
     href: '/blog',
     category: 'Writing',
     label: 'Essays',
@@ -443,10 +443,8 @@ export function HomeHero() {
             </div>
           </Link>
 
-          <a
-            href="https://medium.com/@chepenikconor"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/blog"
             className="home-feature-card home-feature-small home-feature-writing"
             onPointerMove={trackPointer}
           >
@@ -459,7 +457,7 @@ export function HomeHero() {
               <h3>Writing every day</h3>
               <p>Public thinking, without waiting for perfect.</p>
             </div>
-          </a>
+          </Link>
 
           <Link
             href="/stack?utm_source=binmucker&utm_medium=referral&utm_campaign=home"
