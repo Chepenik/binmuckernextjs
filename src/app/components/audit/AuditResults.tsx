@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { ArrowUpRight, Coffee, Share2 } from 'lucide-react';
 import { ScoreRing } from './ScoreRing';
 import { EmailGate } from './EmailGate';
 import { CategoryCard } from './CategoryCard';
@@ -15,6 +16,33 @@ interface AuditResultsProps {
 export function AuditResults({ report, onReset, businessName }: AuditResultsProps) {
   const [showFullReport, setShowFullReport] = useState(false);
   const [gateSkipped, setGateSkipped] = useState(false);
+  const [shareStatus, setShareStatus] = useState<'idle' | 'copied' | 'shared'>('idle');
+
+  async function handleShare() {
+    const url = 'https://www.binmucker.com/audit';
+    const text = `I scored ${report.overallScore}/100 on my local SEO audit. Check out this free tool from Binmucker!`;
+    const shareData = { title: 'My Business SEO Audit Results', text, url };
+
+    if (typeof navigator.share === 'function' && navigator.canShare?.(shareData)) {
+      try {
+        await navigator.share(shareData);
+        setShareStatus('shared');
+        setTimeout(() => setShareStatus('idle'), 3000);
+        return;
+      } catch (err) {
+        // The visitor closed the share sheet: leave their clipboard alone.
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(`${text} ${url}`);
+      setShareStatus('copied');
+      setTimeout(() => setShareStatus('idle'), 3000);
+    } catch (err) {
+      console.error('Share failed:', err);
+    }
+  }
 
   // Extract top 3 high-priority actions from all categories
   const getTopThreeFixes = (): ActionItem[] => {
@@ -138,6 +166,40 @@ export function AuditResults({ report, onReset, businessName }: AuditResultsProp
           <section className="audit-result-card ui-card">
             <h2>Competitive insight</h2>
             <p>{report.competitiveInsight}</p>
+          </section>
+
+          {/* Next steps */}
+          <section className="audit-next-steps">
+            <div className="audit-next-steps-header">
+              <h2>This tool helped?</h2>
+              <p>Share it with someone who needs it, or support the next useful thing.</p>
+            </div>
+            <div className="audit-next-steps-actions">
+              <button
+                type="button"
+                onClick={handleShare}
+                className="audit-action-button audit-action-share"
+              >
+                <Share2 size={18} />
+                <span aria-live="polite">
+                  {shareStatus === 'copied' ? 'Link copied!' : shareStatus === 'shared' ? 'Thanks for sharing!' : 'Share this tool'}
+                </span>
+              </button>
+              <a
+                href="https://ko-fi.com/chepenik"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="audit-action-button audit-action-support"
+              >
+                <Coffee size={18} />
+                <span>Buy me a coffee</span>
+                <ArrowUpRight size={15} />
+              </a>
+              <a href="/#directory" className="audit-action-button audit-action-explore">
+                <span>Explore more tools</span>
+                <ArrowUpRight size={15} />
+              </a>
+            </div>
           </section>
 
           {/* Stack footer */}
