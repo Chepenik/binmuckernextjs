@@ -1,0 +1,32 @@
+name: Sync new Medium posts
+on:
+  schedule:
+    - cron: '47 11 * * *' # once a day, after late-night posts
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: sync-medium
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Save new posts from RSS
+        run: |
+          have=(); for d in content/writing/*/; do have+=(--have "$d"); done
+          node scripts/sync-rss.mjs --out "$RUNNER_TEMP/posts" "${have[@]}"
+          if ls "$RUNNER_TEMP"/posts/*.json >/dev/null 2>&1; then
+            node scripts/import-writing.mjs --from "$RUNNER_TEMP/posts"
+          fi
+      - name: Commit if anything is new
+        run: |
+          git add content/writing
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync new Medium posts"
+          git push
