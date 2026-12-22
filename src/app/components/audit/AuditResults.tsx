@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { ArrowUpRight, Coffee, Share2 } from 'lucide-react';
 import { ScoreRing } from './ScoreRing';
 import { EmailGate } from './EmailGate';
@@ -195,10 +196,10 @@ export function AuditResults({ report, onReset, businessName }: AuditResultsProp
                 <span>Buy me a coffee</span>
                 <ArrowUpRight size={15} />
               </a>
-              <a href="/#directory" className="audit-action-button audit-action-explore">
+              <Link href="/#directory" className="audit-action-button audit-action-explore">
                 <span>Explore more tools</span>
                 <ArrowUpRight size={15} />
-              </a>
+              </Link>
             </div>
           </section>
 
