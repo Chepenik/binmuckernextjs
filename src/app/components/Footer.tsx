@@ -11,6 +11,9 @@ export function Footer() {
         </div>
         <nav aria-label="Footer navigation">
           <Link href="/blog">Writing</Link>
+          <a href="https://chepsblog.com" target="_blank" rel="noopener noreferrer">Chep&apos;s Blog</a>
+          <a href="https://medium.com/@chepenikconor" target="_blank" rel="noopener noreferrer">Medium</a>
+          <a href="/rss.xml">RSS</a>
           <Link href="/about">About</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>

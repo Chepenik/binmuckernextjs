@@ -12,7 +12,7 @@ Binmucker.com is the personal site of Conor Chepenik featuring:
 - Free breathing exercise app (5 patterns, no account needed)
 - Browser-based Space Invaders game (5 levels, power-ups, endless mode)
 - Curated Bitcoin, Lightning, and music tools (Sound Money Mortgage, Nostr, Fortune Sats, RyRacer, GuitarGui, Bitcoin Coloring Book, Handwritten Letters)
-- Daily writing on Medium and long-form posts on the Binmucker blog
+- Daily writing archive and long-form essays on the Binmucker blog, also at https://chepsblog.com (new posts appear on Medium first)
 
 ## Homepage Sections (anchored)
 
@@ -30,6 +30,7 @@ Binmucker.com is the personal site of Conor Chepenik featuring:
 - Breathe Better: https://binmucker.com/breathe
 - Space Invaders: https://binmucker.com/space-invaders
 - Blog: https://binmucker.com/blog
+- RSS: https://binmucker.com/rss.xml
 - About: https://binmucker.com/about
 - Contact: https://binmucker.com/contact
 - Sitemap: https://binmucker.com/sitemap.xml

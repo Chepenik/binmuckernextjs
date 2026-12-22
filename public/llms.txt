@@ -10,7 +10,7 @@ Business: Binmucker LLC
 
 - [Home](https://www.binmucker.com/): Search and filter every project, profile, experiment, recommendation, and support link. Also includes a browser-local Daily Desk for habits and private idea capture.
 - [About Conor](https://www.binmucker.com/about): Conor's story, working principles, interests, and selected projects.
-- [Writing](https://www.binmucker.com/blog): Essays published directly on Binmucker. Conor also links to his daily writing on Medium from the home page.
+- [Writing](https://www.binmucker.com/blog): Conor's essays plus his full daily writing archive (1,700+ posts since 2020), as server-rendered text. Paginated at /blog/daily/page/2 and up; each post is at /blog/daily/<id>.
 - [Free Local SEO Audit](https://www.binmucker.com/audit): A free tool that reviews a local business across search presence, reviews, content, technical SEO, and AI readiness.
 - [Breathe Better](https://www.binmucker.com/breathe): A browser-based breathing practice with several guided patterns.
 - [Breathing Practice](https://www.binmucker.com/breathe/practice): The interactive breathing timer.
@@ -32,7 +32,8 @@ Business: Binmucker LLC
 - [X](https://x.com/ConorChepenik)
 - [GitHub](https://github.com/Chepenik)
 - [YouTube](https://www.youtube.com/@ConorChepenik)
-- [Medium](https://medium.com/@chepenikconor)
+- [Chep's Blog](https://chepsblog.com): The same daily writing archive on its own site. This is the canonical copy of the daily posts.
+- [Medium](https://medium.com/@chepenikconor): Where new daily posts are published first.
 - [LinkedIn](https://www.linkedin.com/in/conorchepenik/)
 - [Nostr](https://primal.net/p/npub16syt2k5uky4pxycfttxrxmwwzht2t3008f2q68kw4almjl4guu9qea8t7y)
 
@@ -50,4 +51,5 @@ The home page and My Stack include clearly labeled referral or affiliate links f
 ## Machine-readable resources
 
 - [Sitemap](https://www.binmucker.com/sitemap.xml)
+- [RSS feed of recent writing](https://www.binmucker.com/rss.xml)
 - [Robots](https://www.binmucker.com/robots.txt)
