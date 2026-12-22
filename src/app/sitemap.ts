@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blog';
+import { getDailyIndex } from '@/lib/writing';
+import { dailyCanonicalUrl, isCanonicalOnBinmucker } from '@/lib/writing-config';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.binmucker.com';
@@ -10,6 +12,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }));
+
+  // A sitemap should list canonical URLs only, so daily posts wait until theirs is here.
+  const dailyPosts = isCanonicalOnBinmucker()
+    ? getDailyIndex().map((post) => ({
+        url: dailyCanonicalUrl(post.id),
+        lastModified: new Date(post.date),
+        changeFrequency: 'yearly' as const,
+        priority: 0.5,
+      }))
+    : [];
 
   return [
     {
@@ -29,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/blog`,
-      changeFrequency: 'weekly',
+      changeFrequency: 'daily',
       priority: 0.9,
     },
     {
@@ -63,5 +75,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     },
     ...blogPosts,
+    ...dailyPosts,
   ];
 }

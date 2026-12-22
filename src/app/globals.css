@@ -3000,6 +3000,13 @@ textarea.ui-field {
   background: rgba(255, 255, 255, 0.035);
 }
 
+.article-body img {
+  height: auto;
+  margin: 28px auto;
+  border-radius: 16px;
+}
+.article-body { overflow-wrap: anywhere; }
+
 .article-footer-link {
   display: flex;
   margin-top: 60px;
@@ -3201,6 +3208,145 @@ textarea.ui-field {
   padding-top: 28px;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.blog-essays {
+  margin-bottom: 84px;
+}
+
+.daily-search {
+  display: flex;
+  height: 50px;
+  padding: 0 18px;
+  align-items: center;
+  gap: 11px;
+  border-radius: 18px;
+  color: #85868e;
+}
+
+.daily-search:focus-within {
+  border-color: var(--ui-line-strong);
+}
+
+.daily-search input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  color: #eeeef1;
+  background: transparent;
+  font-size: 16px;
+}
+
+.daily-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.daily-search button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+}
+
+.daily-search-status {
+  min-height: 20px;
+  margin: 8px 0;
+  color: #85868e;
+  font-size: 12px;
+}
+
+.daily-list {
+  overflow: hidden;
+}
+
+.daily-list > article + article {
+  border-top: 1px solid var(--ui-line);
+}
+
+.daily-row {
+  display: block;
+  padding: 22px 28px;
+  color: inherit;
+  transition: background 180ms ease;
+}
+
+.daily-row:hover {
+  background: var(--ui-surface-strong);
+}
+
+.daily-row .article-meta {
+  margin-top: 0;
+}
+
+.daily-row h3 {
+  margin-top: 8px;
+  color: #eeeef0;
+  font-size: 18px;
+  font-weight: 625;
+  letter-spacing: -0.03em;
+}
+
+.daily-row p {
+  margin-top: 6px;
+  color: #999aa2;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.daily-pagination,
+.daily-pagination > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.daily-pagination {
+  margin-top: 28px;
+  color: #85868e;
+  font-size: 13px;
+}
+
+.daily-pagination > div a {
+  display: grid;
+  min-width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 999px;
+}
+
+.daily-pagination > div a:hover,
+.daily-pagination > div a[aria-current] {
+  color: #fff;
+  background: var(--ui-surface-strong);
+}
+
+.daily-adjacent {
+  display: flex;
+  margin-top: 64px;
+  padding-top: 28px;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid var(--ui-line);
+  color: #dddddf;
+}
+
+.daily-adjacent a {
+  max-width: 48%;
+}
+
+.daily-adjacent small {
+  display: block;
+  margin-bottom: 4px;
+  color: #85868e;
+}
+
+.daily-adjacent-next {
+  margin-left: auto;
+  text-align: right;
 }
 
 .blog-empty-state {

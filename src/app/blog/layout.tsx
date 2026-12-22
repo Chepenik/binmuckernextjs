@@ -4,7 +4,7 @@ import { OG_IMAGE, OG_IMAGE_URL } from '@/lib/og';
 export const metadata: Metadata = {
   title: 'Blog',
   description: 'Thoughts on Bitcoin, building in public, web development, and wellness from Conor Chepenik.',
-  alternates: { canonical: '/blog' },
+  alternates: { canonical: '/blog', types: { 'application/rss+xml': '/rss.xml' } },
   openGraph: {
     title: 'Blog | Binmucker',
     description: 'Thoughts on Bitcoin, building in public, web development, and wellness from Conor Chepenik.',

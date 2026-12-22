@@ -43,6 +43,12 @@ This is a Next.js 16 portfolio/showcase application using the App Router pattern
 
 `@/*` maps to `./src/*` (configured in tsconfig.json)
 
+### Daily Writing Archive
+
+- `content/writing/<year>/<id>.json` holds Conor's daily posts, an independent copy of the chepsblog.com data. Do not edit these, `index.json`, or `manifest.json` by hand.
+- Import new posts: `npm run import:writing -- --from <dir>` (re-runnable; `--update` replaces changed posts), then commit and deploy.
+- `src/lib/writing-config.ts` holds `DAILY_CANONICAL_BASE`, which decides whether chepsblog.com or binmucker.com is the canonical copy. If it changes, update the wording in `public/llms.txt`.
+
 ### External Images
 
-Images from `i.nostr.build` are allowed (configured in next.config.ts)
+Images from `i.nostr.build` are allowed (configured in next.config.ts). Daily posts hotlink Medium images with plain `<img>`.
