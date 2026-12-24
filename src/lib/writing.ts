@@ -1,6 +1,7 @@
 import 'server-only';
 import fs from 'node:fs';
 import path from 'node:path';
+import { tagsFor } from './tags';
 import { DAILY_PAGE_SIZE } from './writing-config';
 
 // Daily posts imported by scripts/import-writing.mjs. Lists use only index.json;
@@ -33,7 +34,9 @@ let cachedIndex: DailyPostMeta[] | undefined;
 
 /** Every post's metadata, newest first. */
 export function getDailyIndex(): DailyPostMeta[] {
-  cachedIndex ??= JSON.parse(fs.readFileSync(path.join(WRITING_DIR, 'index.json'), 'utf8')) as DailyPostMeta[];
+  cachedIndex ??= (
+    JSON.parse(fs.readFileSync(path.join(WRITING_DIR, 'index.json'), 'utf8')) as DailyPostMeta[]
+  ).map((post) => ({ ...post, tags: tagsFor(post.id, post.tags) }));
   return cachedIndex;
 }
 
