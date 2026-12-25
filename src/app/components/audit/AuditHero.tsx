@@ -24,17 +24,19 @@ export function AuditHero() {
         body: JSON.stringify(data),
       });
 
-      const json = await res.json();
+      // A timeout or crash can answer with an HTML page instead of JSON.
+      const json = await res.json().catch(() => null);
 
-      if (!res.ok) {
-        throw new Error(json.error || 'Something went wrong');
+      if (!res.ok || !json) {
+        setError(json?.error || 'The audit did not finish. Please try again in a minute.');
+        setState('error');
+        return;
       }
 
       setReport(json);
       setState('success');
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Something went wrong. Please try again.';
-      setError(message);
+    } catch {
+      setError('Could not reach the audit. Check your connection and try again.');
       setState('error');
     }
   };
@@ -59,7 +61,7 @@ export function AuditHero() {
         </header>
 
         {/* State machine */}
-        {state === 'idle' && <AuditForm onSubmit={handleSubmit} />}
+        {state === 'idle' && <AuditForm initial={formData} onSubmit={handleSubmit} />}
 
         {state === 'loading' && <LoadingState />}
 
@@ -74,9 +76,16 @@ export function AuditHero() {
         {state === 'error' && (
           <div className="audit-error" role="alert">
             <p>{error}</p>
-            <button onClick={handleReset} className="ui-button-secondary">
-              Try Again
-            </button>
+            <div className="audit-error-actions">
+              {formData && (
+                <button type="button" onClick={() => handleSubmit(formData)} className="ui-button">
+                  Try again
+                </button>
+              )}
+              <button type="button" onClick={() => setState('idle')} className="ui-button-secondary">
+                Edit my answers
+              </button>
+            </div>
           </div>
         )}
       </div>

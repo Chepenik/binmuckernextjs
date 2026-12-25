@@ -1,19 +1,29 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { BUSINESS_TYPES } from '@/lib/audit-constants';
 import type { AuditFormData } from '@/types/audit';
 
 interface AuditFormProps {
+  /** Answers to start from, so a failed audit does not mean typing them again. */
+  initial?: AuditFormData | null;
   onSubmit: (data: AuditFormData) => void;
 }
 
-export function AuditForm({ onSubmit }: AuditFormProps) {
-  const [businessName, setBusinessName] = useState('');
-  const [city, setCity] = useState('');
-  const [businessType, setBusinessType] = useState('');
-  const [websiteUrl, setWebsiteUrl] = useState('');
-  const [additionalContext, setAdditionalContext] = useState('');
+/** Most people type "example.com"; the API needs a full URL. */
+function withProtocol(url: string): string | undefined {
+  const trimmed = url.trim();
+  if (!trimmed) return undefined;
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
+
+export function AuditForm({ initial, onSubmit }: AuditFormProps) {
+  const [businessName, setBusinessName] = useState(initial?.businessName ?? '');
+  const [city, setCity] = useState(initial?.city ?? '');
+  const [businessType, setBusinessType] = useState(initial?.businessType ?? '');
+  const [websiteUrl, setWebsiteUrl] = useState(initial?.websiteUrl ?? '');
+  const [additionalContext, setAdditionalContext] = useState(initial?.additionalContext ?? '');
 
   const isValid = businessName.trim() && city.trim() && businessType;
 
@@ -24,7 +34,7 @@ export function AuditForm({ onSubmit }: AuditFormProps) {
       businessName: businessName.trim(),
       city: city.trim(),
       businessType,
-      websiteUrl: websiteUrl.trim() || undefined,
+      websiteUrl: withProtocol(websiteUrl),
       additionalContext: additionalContext.trim() || undefined,
     });
   };
@@ -96,13 +106,17 @@ export function AuditForm({ onSubmit }: AuditFormProps) {
             Website URL <span>Optional</span>
           </label>
           <input
-            type="url"
+            type="text"
+            inputMode="url"
+            autoComplete="url"
+            autoCapitalize="none"
+            spellCheck={false}
             id="audit-website"
             value={websiteUrl}
             onChange={(e) => setWebsiteUrl(e.target.value)}
-            placeholder="https://www.example.com"
+            placeholder="example.com"
             className="ui-field"
-            maxLength={200}
+            maxLength={190}
           />
         </div>
 
@@ -132,7 +146,9 @@ export function AuditForm({ onSubmit }: AuditFormProps) {
       </button>
 
       <p className="audit-form-note">
-        Powered by AI &middot; Results in ~90-120 seconds &middot; No signup required
+        Powered by AI &middot; Usually done in under a minute &middot; No signup required
+        <br />
+        See <Link href="/privacy">what happens to your answers</Link>.
       </p>
     </form>
   );

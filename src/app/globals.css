@@ -3594,10 +3594,23 @@ textarea.ui-field {
 
 .audit-form-note {
   margin-top: 13px;
-  color: #73747d;
-  font-size: 10px;
-  line-height: 1.5;
+  color: #92939c;
+  font-size: 12px;
+  line-height: 1.6;
   text-align: center;
+}
+
+.audit-form-note a,
+.email-gate-microcopy a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.audit-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
 
 .audit-error,

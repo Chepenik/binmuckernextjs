@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { Unlock, X } from 'lucide-react';
 
 interface EmailGateProps {
@@ -28,7 +29,7 @@ export function EmailGate({ onSkip, onSuccess }: EmailGateProps) {
         body: JSON.stringify({ email: email.trim() }),
       });
 
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
 
       if (!res.ok) {
         throw new Error(json.error || 'Failed to unlock report');
@@ -88,7 +89,7 @@ export function EmailGate({ onSkip, onSuccess }: EmailGateProps) {
 
         <p className="email-gate-microcopy">
           Used only to unlock this report and (if saved) occasional useful updates about local visibility.
-          Never sold.
+          Never sold. Read the <Link href="/privacy">privacy policy</Link>.
         </p>
       </form>
 
