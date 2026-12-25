@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { OG_IMAGE, OG_IMAGE_URL } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Free Local Business Audit',
+  title: 'Free Local SEO Audit for Your Business',
   description:
     'Get a free AI-powered review of your local business across search presence, reviews, content, technical SEO, and AI readiness.',
   alternates: { canonical: '/audit' },
@@ -24,6 +24,24 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Free Local SEO Audit',
+  url: 'https://www.binmucker.com/audit',
+  description:
+    'Free AI-powered audit of a local business: Google Business Profile, website SEO, reviews, content, and AI readiness, with recommended next steps.',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@id': 'https://www.binmucker.com/#person' },
+};
+
 export default function AuditLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {children}
+    </>
+  );
 }

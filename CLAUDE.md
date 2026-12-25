@@ -19,7 +19,7 @@ This is a Next.js 16 portfolio/showcase application using the App Router pattern
 
 - `src/app/` - App Router pages and components
   - `components/` - Reusable React components (Header, Footer, ZapModal, HomeHero, SpaceInvaders, etc.)
-  - Page routes: audit, about, blog, stack, space-invaders, breathe
+  - Page routes: audit, about, blog, podcast, stack, space-invaders, breathe
 
 ### Key Patterns
 
@@ -38,6 +38,11 @@ This is a Next.js 16 portfolio/showcase application using the App Router pattern
 ### Social Links (Footer)
 
 - LinkedIn, X/Twitter, GitHub, YouTube
+
+### Podcast
+
+- `content/podcast/episodes.json` holds the episodes shown at `/podcast`. To add one, put it anywhere in the list with its YouTube ID, guest, ISO date, length in seconds, summary paragraphs, and chapters (start in seconds). Sorting, the home page card, and the sitemap follow.
+- Client components import from `src/lib/podcast-config.ts`, never `src/lib/podcast.ts`, so the episode data stays out of the browser bundle.
 
 ### Path Alias
 

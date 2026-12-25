@@ -1,15 +1,17 @@
 # Binmucker
 
-> Binmucker is Conor Chepenik's personal internet home base: a searchable directory of useful tools, daily writing, Bitcoin projects, health experiments, recommendations, and playful web projects.
+> Binmucker is Conor Chepenik's personal internet home base: a podcast, daily writing, a searchable directory of useful tools, Bitcoin projects, health experiments, recommendations, and playful web projects.
 
 Canonical site: https://www.binmucker.com
-Owner and author: Conor Chepenik
+Owner and author: Conor Chepenik (builder, daily writer, and host of The Conor Chepenik Podcast)
 Business: Binmucker LLC
+Contact: binmucker@proton.me
 
 ## Primary pages
 
 - [Home](https://www.binmucker.com/): Search and filter every project, profile, experiment, recommendation, and support link. Also includes a browser-local Daily Desk for habits and private idea capture.
 - [About Conor](https://www.binmucker.com/about): Conor's story, working principles, interests, and selected projects.
+- [The Conor Chepenik Podcast](https://www.binmucker.com/podcast): Conversations about Bitcoin, Lightning, Nostr, AI, and freedom tech. Each episode has its own page with a summary and chapters at /podcast/<guest>.
 - [Writing](https://www.binmucker.com/blog): Conor's essays plus his full daily writing archive (1,700+ posts since 2020), as server-rendered text. Paginated at /blog/daily/page/2 and up; each post is at /blog/daily/<id>.
 - [Free Local SEO Audit](https://www.binmucker.com/audit): A free tool that reviews a local business across search presence, reviews, content, technical SEO, and AI readiness.
 - [Breathe Better](https://www.binmucker.com/breathe): A browser-based breathing practice with several guided patterns.
@@ -22,7 +24,7 @@ Business: Binmucker LLC
 ## Selected external projects
 
 - [Bitcoin Coloring Book](https://bitcoincoloring.com/): A kid-friendly introduction to Bitcoin, sound money, and self-custody.
-- [Sound Money Mortgage](https://soundmoneymortgage.com/): A mortgage calculator that includes Bitcoin opportunity cost.
+- [Sound Money Mortgage](https://mortgagecalculator-kappa.vercel.app/): A mortgage calculator that includes Bitcoin opportunity cost.
 - [Fortune Sats](https://fortunesats.com/): A small Lightning experiment.
 - [RyRacer](https://ryracer.com/): A 3D combat racing game with Lightning elements.
 - [GuitarGui](https://guitargui.com/): An open-source collection of guitar tools.

@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Header } from '@/app/components/Header';
 import { Footer } from '@/app/components/Footer';
+import { KeepExploring } from '@/app/components/KeepExploring';
 import { getAllPosts, getPostBySlug } from '@/lib/blog';
 import { BlogPostContent } from './BlogPostContent';
 import { OG_IMAGE_URL } from '@/lib/og';
@@ -122,6 +123,8 @@ export default async function BlogPost({ params }: PageProps) {
           <div className="article-footer-link">
             <Link href="/blog" className="ui-button-secondary">Back to all writing</Link>
           </div>
+
+          <KeepExploring from="writing" />
         </div>
       </main>
       <Footer />

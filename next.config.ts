@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'i.ytimg.com',
+        pathname: '/vi/**',
+      },
+      {
+        protocol: 'https',
         hostname: '**.microlink.io',
       },
       {
@@ -35,6 +40,8 @@ const nextConfig: NextConfig = {
     return [
       { source: '/blog/daily', destination: '/blog', permanent: true },
       { source: '/blog/daily/page/1', destination: '/blog', permanent: true },
+      // Not permanent: a real projects page may live here one day.
+      { source: '/projects', destination: '/#directory', permanent: false },
     ];
   },
   async headers() {

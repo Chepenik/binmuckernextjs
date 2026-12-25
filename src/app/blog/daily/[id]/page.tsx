@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Header } from '@/app/components/Header';
 import { Footer } from '@/app/components/Footer';
+import { KeepExploring } from '@/app/components/KeepExploring';
 import { OG_IMAGE, OG_IMAGE_URL } from '@/lib/og';
 import { getDailyIndex, getDailyPost } from '@/lib/writing';
 import { dailyCanonicalUrl, dailyPath, formatDailyDate } from '@/lib/writing-config';
@@ -124,6 +125,8 @@ export default async function DailyPostPage({ params }: PageProps) {
               </Link>
             )}
           </nav>
+
+          <KeepExploring from="writing" />
         </div>
       </main>
       <Footer />

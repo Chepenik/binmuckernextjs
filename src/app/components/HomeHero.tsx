@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import {
@@ -19,6 +20,7 @@ import {
   Landmark,
   Lightbulb,
   MessageCircle,
+  Mic,
   PenLine,
   Search,
   Server,
@@ -27,12 +29,15 @@ import {
   Sparkles,
   Terminal,
   UserRound,
+  Video,
   WandSparkles,
   X,
   Zap,
   type LucideIcon,
 } from 'lucide-react';
 import { FaGithub, FaMedium, FaXTwitter, FaYoutube } from 'react-icons/fa6';
+import { episodePath, episodeThumbnail } from '@/lib/podcast-config';
+import { dailyPath } from '@/lib/writing-config';
 
 const RainbowCursor = dynamic(() => import('./RainbowCursor'), { ssr: false });
 const ZapModal = dynamic(() => import('./ZapModal'), { ssr: false });
@@ -51,28 +56,28 @@ interface HubLink {
 
 const hubLinks: HubLink[] = [
   {
-    title: 'Free Local SEO Audit',
-    description: 'See how a local business performs across search, reviews, content, and AI readiness.',
-    href: '/audit',
-    category: 'Build',
-    label: 'Free tool',
-    icon: Sparkles,
+    title: 'The Conor Chepenik Podcast',
+    description: 'Long conversations about Bitcoin, AI, and freedom tech with the people building them.',
+    href: '/podcast',
+    category: 'Bitcoin',
+    label: 'Podcast',
+    icon: Mic,
   },
   {
-    title: 'Bitcoin Coloring Book',
-    description: 'A kid-friendly introduction to sound money, self-custody, and Bitcoin.',
-    href: 'https://bitcoincoloring.com/',
-    category: 'Bitcoin',
-    label: 'Book',
+    title: 'The Binmucker Blog',
+    description: 'Essays and every daily post, searchable, without a paywall or an algorithm in the way.',
+    href: '/blog',
+    category: 'Writing',
+    label: 'Essays',
     icon: BookOpen,
   },
   {
-    title: 'Sound Money Mortgage',
-    description: 'Understand a mortgage in dollars, time, and Bitcoin opportunity cost.',
-    href: 'https://soundmoneymortgage.com/',
-    category: 'Bitcoin',
-    label: 'Calculator',
-    icon: Landmark,
+    title: 'RyRacer',
+    description: 'A 3D combat racer where Lightning turns practice laps into real stakes.',
+    href: 'https://ryracer.com',
+    category: 'Play',
+    label: 'Game',
+    icon: Gamepad2,
   },
   {
     title: 'Fortune Sats',
@@ -83,28 +88,36 @@ const hubLinks: HubLink[] = [
     icon: Zap,
   },
   {
-    title: 'Nostr',
-    description: 'My notes and conversations on the decentralized social network.',
-    href: 'https://primal.net/p/npub16syt2k5uky4pxycfttxrxmwwzht2t3008f2q68kw4almjl4guu9qea8t7y',
+    title: 'GuitarGui',
+    description: 'An open-source tuner, metronome, lesson space, and songbook for guitarists.',
+    href: 'https://guitargui.com',
+    category: 'Play',
+    label: 'Open source',
+    icon: Guitar,
+  },
+  {
+    title: 'Bitcoin Coloring Book',
+    description: 'A kid-friendly introduction to sound money, self-custody, and Bitcoin.',
+    href: 'https://bitcoincoloring.com/',
     category: 'Bitcoin',
-    label: 'Social',
-    icon: Brain,
-  },
-  {
-    title: "Chep's Blog",
-    description: 'The daily writing archive: Bitcoin, building, health, family, and the lessons I keep relearning.',
-    href: 'https://chepsblog.com',
-    category: 'Writing',
-    label: 'Daily',
-    icon: PenLine,
-  },
-  {
-    title: 'The Binmucker Blog',
-    description: 'Essays and every daily post, searchable, without a paywall or an algorithm in the way.',
-    href: '/blog',
-    category: 'Writing',
-    label: 'Essays',
+    label: 'Book',
     icon: BookOpen,
+  },
+  {
+    title: 'Free Local SEO Audit',
+    description: 'See how a local business performs across search, reviews, content, and AI readiness.',
+    href: '/audit',
+    category: 'Build',
+    label: 'Free tool',
+    icon: Sparkles,
+  },
+  {
+    title: 'Sound Money Mortgage',
+    description: 'Understand a mortgage in dollars, time, and Bitcoin opportunity cost.',
+    href: 'https://mortgagecalculator-kappa.vercel.app',
+    category: 'Bitcoin',
+    label: 'Calculator',
+    icon: Landmark,
   },
   {
     title: 'Breathe Better',
@@ -123,20 +136,12 @@ const hubLinks: HubLink[] = [
     icon: Gamepad2,
   },
   {
-    title: 'RyRacer',
-    description: 'A 3D combat racer where Lightning turns practice laps into real stakes.',
-    href: 'https://ryracer.com',
-    category: 'Play',
-    label: 'Game',
-    icon: Gamepad2,
-  },
-  {
-    title: 'GuitarGui',
-    description: 'An open-source tuner, metronome, lesson space, and songbook for guitarists.',
-    href: 'https://guitargui.com',
-    category: 'Play',
-    label: 'Open source',
-    icon: Guitar,
+    title: "Chep's Blog",
+    description: 'The daily writing archive: Bitcoin, building, health, family, and the lessons I keep relearning.',
+    href: 'https://chepsblog.com',
+    category: 'Writing',
+    label: 'Daily',
+    icon: PenLine,
   },
   {
     title: 'Handwritten Letters',
@@ -145,6 +150,14 @@ const hubLinks: HubLink[] = [
     category: 'Build',
     label: 'Experiment',
     icon: PenLine,
+  },
+  {
+    title: 'My Stack',
+    description: 'The cards, services, hosting, and tools I actually use—with honest disclosure.',
+    href: '/stack',
+    category: 'Stack',
+    label: 'Recommendations',
+    icon: Terminal,
   },
   {
     title: 'Venice AI',
@@ -183,14 +196,6 @@ const hubLinks: HubLink[] = [
     affiliate: true,
   },
   {
-    title: 'My Stack',
-    description: 'The cards, services, hosting, and tools I actually use—with honest disclosure.',
-    href: '/stack?utm_source=binmucker&utm_medium=referral&utm_campaign=home',
-    category: 'Stack',
-    label: 'Recommendations',
-    icon: Terminal,
-  },
-  {
     title: 'X / Twitter',
     description: 'Build logs, Bitcoin takes, unfinished ideas, and the day-to-day work in motion.',
     href: 'https://x.com/ConorChepenik',
@@ -199,12 +204,20 @@ const hubLinks: HubLink[] = [
     icon: MessageCircle,
   },
   {
-    title: 'LinkedIn',
-    description: 'The more professional corner of my work, background, and conversations.',
-    href: 'https://www.linkedin.com/in/conorchepenik/',
+    title: 'YouTube',
+    description: 'Videos about Bitcoin, building, and the ideas that are easier to show than tell.',
+    href: 'https://www.youtube.com/@ConorChepenik',
     category: 'Connect',
-    label: 'Profile',
-    icon: UserRound,
+    label: 'Video',
+    icon: Video,
+  },
+  {
+    title: 'Nostr',
+    description: 'My notes and conversations on the decentralized social network.',
+    href: 'https://primal.net/p/npub16syt2k5uky4pxycfttxrxmwwzht2t3008f2q68kw4almjl4guu9qea8t7y',
+    category: 'Bitcoin',
+    label: 'Social',
+    icon: Brain,
   },
   {
     title: 'GitHub',
@@ -215,12 +228,12 @@ const hubLinks: HubLink[] = [
     icon: Terminal,
   },
   {
-    title: 'YouTube',
-    description: 'Videos about Bitcoin, building, and the ideas that are easier to show than tell.',
-    href: 'https://www.youtube.com/@ConorChepenik',
+    title: 'LinkedIn',
+    description: 'The more professional corner of my work, background, and conversations.',
+    href: 'https://www.linkedin.com/in/conorchepenik/',
     category: 'Connect',
-    label: 'Video',
-    icon: Gamepad2,
+    label: 'Profile',
+    icon: UserRound,
   },
   {
     title: 'Merch',
@@ -251,13 +264,19 @@ function isExternal(href: string) {
   return href.startsWith('http');
 }
 
-export function HomeHero() {
+interface HomeHeroProps {
+  latestEpisode: { slug: string; youtubeId: string; title: string; guest: string };
+  latestPost: { id: string; title: string; excerpt: string };
+}
+
+export function HomeHero({ latestEpisode, latestPost }: HomeHeroProps) {
   const [category, setCategory] = useState<(typeof categories)[number]>('All');
   const [query, setQuery] = useState('');
   const [completed, setCompleted] = useState<Record<string, boolean>>({});
   const [note, setNote] = useState('');
   const [saved, setSaved] = useState(false);
-  const [isZapModalOpen, setZapModalOpen] = useState(false);
+  // Null until first opened, so the dialog's code is not downloaded for everyone.
+  const [isZapModalOpen, setZapModalOpen] = useState<boolean | null>(null);
   const [weirdMode, setWeirdMode] = useState(false);
   const [easterMessage, setEasterMessage] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
@@ -391,44 +410,55 @@ export function HomeHero() {
             Useful things for a <span>more sovereign life.</span>
           </h1>
           <p className="home-intro">
-            I build small, useful software, write every day to think clearly, and explore Bitcoin,
-            better businesses, health, and the weird edges between them. This is where it all lives.
+            I&apos;m Conor Chepenik. I build small, useful software, write every day to think clearly,
+            and host a podcast about Bitcoin, AI, and freedom tech. This is where it all lives.
           </p>
           <div className="home-hero-actions">
-            <Link 
-              href="/audit?utm_source=binmucker&utm_medium=referral&utm_campaign=home" 
-              className="home-primary-button"
-            >
-              Run the free audit <ArrowRight size={17} aria-hidden="true" />
+            <Link href="/podcast" className="home-primary-button">
+              Watch the podcast <ArrowRight size={17} aria-hidden="true" />
             </Link>
-            <Link 
-              href="/stack?utm_source=binmucker&utm_medium=referral&utm_campaign=home" 
-              className="home-secondary-button"
-            >
-              My stack
+            <Link href="/blog" className="home-secondary-button">
+              Read the daily writing
             </Link>
           </div>
         </section>
 
         <section className="home-feature-grid" aria-label="Start here">
-          <Link 
-            href="/audit?utm_source=binmucker&utm_medium=referral&utm_campaign=home" 
-            className="home-feature-card home-feature-main" 
+          <Link
+            href={episodePath(latestEpisode.slug)}
+            className="home-feature-card home-feature-main home-feature-podcast"
+            onPointerMove={trackPointer}
+          >
+            <div className="home-podcast-thumb">
+              <Image
+                src={episodeThumbnail(latestEpisode.youtubeId)}
+                alt=""
+                fill
+                priority
+                sizes="(max-width: 860px) 100vw, 740px"
+              />
+            </div>
+            <div className="home-podcast-copy">
+              <span className="home-chip home-chip-blue">Latest episode</span>
+              <h2>{latestEpisode.title}</h2>
+              <p>with {latestEpisode.guest}, on The Conor Chepenik Podcast</p>
+            </div>
+          </Link>
+
+          <Link
+            href={dailyPath(latestPost.id)}
+            className="home-feature-card home-feature-small home-feature-writing"
             onPointerMove={trackPointer}
           >
             <div className="home-card-topline">
-              <span className="home-chip home-chip-blue">Featured tool</span>
-              <ArrowUpRight size={20} aria-hidden="true" />
+              <span className="home-chip">Latest post</span>
+              <ArrowUpRight size={18} aria-hidden="true" />
             </div>
-            <div className="home-feature-copy">
-              <Sparkles size={28} strokeWidth={1.6} aria-hidden="true" />
-              <h2>How discoverable is your business?</h2>
-              <p>
-                Run a free AI-powered audit across local search, reviews, content, technical SEO,
-                and AI readiness. Clear score. Useful next steps.
-              </p>
+            <PenLine size={24} strokeWidth={1.5} aria-hidden="true" />
+            <div>
+              <h3>{latestPost.title}</h3>
+              <p className="home-feature-excerpt">{latestPost.excerpt}</p>
             </div>
-            <span className="home-text-link">Run the free audit <ArrowRight size={15} /></span>
           </Link>
 
           <Link href="/breathe" className="home-feature-card home-feature-small home-feature-calm" onPointerMove={trackPointer}>
@@ -443,34 +473,22 @@ export function HomeHero() {
             </div>
           </Link>
 
-          <Link
-            href="/blog"
-            className="home-feature-card home-feature-small home-feature-writing"
-            onPointerMove={trackPointer}
-          >
-            <div className="home-card-topline">
-              <span className="home-chip">Daily practice</span>
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </div>
-            <PenLine size={24} strokeWidth={1.5} aria-hidden="true" />
-            <div>
-              <h3>Writing every day</h3>
-              <p>Public thinking, without waiting for perfect.</p>
+          <Link href="/audit" className="home-feature-card home-feature-wide home-feature-partner home-feature-audit" onPointerMove={trackPointer}>
+            <div className="home-stack-mark" aria-hidden="true"><Sparkles size={20} /></div>
+            <div className="home-feature-wide-copy">
+              <span className="home-chip home-chip-blue">Free tool</span>
+              <h3>How discoverable is your business?</h3>
+              <p>Run a free AI-powered audit. Clear score. Useful next steps.</p>
             </div>
           </Link>
 
-          <Link
-            href="/stack?utm_source=binmucker&utm_medium=referral&utm_campaign=home"
-            className="home-feature-card home-feature-wide home-feature-partner home-feature-stack"
-            onPointerMove={trackPointer}
-          >
-            <div className="home-stack-mark" aria-hidden="true"><Terminal size={22} /></div>
+          <Link href="/stack" className="home-feature-card home-feature-wide home-feature-partner home-feature-stack" onPointerMove={trackPointer}>
+            <div className="home-stack-mark" aria-hidden="true"><Terminal size={20} /></div>
             <div className="home-feature-wide-copy">
               <span className="home-chip">Recommendations</span>
               <h3>My Stack</h3>
-              <p>The cards, services, hosting, and tools I actually use—with honest disclosure.</p>
+              <p>The cards, services, hosting, and tools I actually use, with honest disclosure.</p>
             </div>
-            <ArrowUpRight size={20} aria-hidden="true" />
           </Link>
         </section>
 
@@ -543,7 +561,8 @@ export function HomeHero() {
                   key={item.title}
                   href={item.href}
                   target="_blank"
-                  rel={item.affiliate ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
+                  // Keep the referrer on ordinary links, so Conor's other sites can see who came from here.
+                  rel={item.affiliate ? 'sponsored noopener noreferrer' : 'noopener'}
                   className="home-link-row"
                   onPointerMove={trackPointer}
                 >
@@ -671,7 +690,7 @@ export function HomeHero() {
         </div>
       )}
       {weirdMode && <RainbowCursor />}
-      <ZapModal isOpen={isZapModalOpen} onClose={() => setZapModalOpen(false)} />
+      {isZapModalOpen !== null && <ZapModal isOpen={isZapModalOpen} onClose={() => setZapModalOpen(false)} />}
     </>
   );
 }

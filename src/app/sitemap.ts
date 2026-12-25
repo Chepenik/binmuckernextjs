@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blog';
+import { getEpisodes } from '@/lib/podcast';
+import { episodePath } from '@/lib/podcast-config';
 import { getDailyIndex } from '@/lib/writing';
 import { dailyCanonicalUrl, isCanonicalOnBinmucker } from '@/lib/writing-config';
 
@@ -23,11 +25,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }))
     : [];
 
+  const episodes = getEpisodes().map((episode) => ({
+    url: `${baseUrl}${episodePath(episode.slug)}`,
+    lastModified: new Date(episode.date),
+    changeFrequency: 'yearly' as const,
+    priority: 0.7,
+  }));
+
+  // The home page and /blog both show the newest post.
+  const newestPost = new Date(getDailyIndex()[0].date);
+
   return [
     {
       url: baseUrl,
-      changeFrequency: 'weekly',
+      lastModified: newestPost,
+      changeFrequency: 'daily',
       priority: 1,
+    },
+    {
+      url: `${baseUrl}/podcast`,
+      lastModified: new Date(getEpisodes()[0].date),
+      changeFrequency: 'weekly',
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/audit`,
@@ -41,6 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/blog`,
+      lastModified: newestPost,
       changeFrequency: 'daily',
       priority: 0.9,
     },
@@ -74,6 +94,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 0.3,
     },
+    ...episodes,
     ...blogPosts,
     ...dailyPosts,
   ];
