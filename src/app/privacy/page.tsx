@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { Header } from '@/app/components/Header';
 import { Footer } from '@/app/components/Footer';
 
@@ -11,108 +12,97 @@ export default function PrivacyPolicy() {
           <header className="route-hero">
             <p className="route-eyebrow">Legal · plain language</p>
             <h1 className="route-title route-title-compact">Privacy Policy</h1>
-            <p className="route-lede">Last updated February 15, 2026. How Binmucker handles information, browser-local data, external services, and payments.</p>
+            <p className="route-lede">
+              Last updated December 24, 2026. The short version: no accounts, no ads, and nothing
+              you share is sold. The free audit is the only place this site asks you for information.
+            </p>
           </header>
 
           <div className="legal-body">
           <section>
-            <h2>1. Information We Collect</h2>
+            <h2>1. The free audit</h2>
             <p>
-              We collect minimal information. The site does not operate a contact or booking form,
-              so we do not receive your name, email, or message content through it.
+              When you run an <Link href="/audit">audit</Link>, you send a business name, city, and
+              business type, plus a website and notes if you add them. Please leave out anything confidential.
             </p>
-            <p>
-              We do not require account creation, and we do not collect passwords, payment card
-              information, or personally identifiable information beyond what you voluntarily provide.
-            </p>
-          </section>
-
-          <section>
-            <h2>2. How We Use Your Information</h2>
-            <p>
-              We do not sell, rent, or share your personal information with third parties for
-              marketing purposes.
-            </p>
-          </section>
-
-          <section>
-            <h2>3. Third-Party Services</h2>
-            <p>Our site uses the following third-party services:</p>
+            <p>To write your report, the site:</p>
             <ul>
-              <li><strong>Vercel</strong> — Hosting and deployment. Subject to Vercel&apos;s privacy policy.</li>
-              <li><strong>Strike.me</strong> — Bitcoin Lightning payments. Subject to Strike&apos;s privacy policy.</li>
-              <li><strong>Affiliate Partners</strong> — Links to Venice AI, CrowdHealth, Gemini, and Hostinger include referral codes. These partners may use cookies on their own sites.</li>
+              <li>Visits the website you entered and tests it with Google PageSpeed Insights.</li>
+              <li>Looks up the business name and city on Google Places.</li>
+              <li>Sends the business details and those results to an AI model through Vercel&apos;s AI Gateway. The model comes from OpenAI, with Google and Anthropic as backups.</li>
             </ul>
-          </section>
-
-          <section>
-            <h2>4. Cookies</h2>
             <p>
-              This site uses minimal cookies. We do not use advertising cookies or third-party
-              tracking scripts. Vercel may set essential cookies for hosting functionality. Affiliate
-              partner sites may set their own cookies when you click referral links.
+              Unlocking the full report asks for your email, and you can skip that step. If you share
+              your email, Conor may use it to send occasional updates about local visibility. Email{' '}
+              <a href="mailto:binmucker@proton.me">binmucker@proton.me</a> to opt out.
             </p>
           </section>
 
           <section>
-            <h2>5. Browser-Local Features</h2>
+            <h2>2. What gets recorded</h2>
             <p>
-              Breathe Better and the Daily Desk run in your browser. Daily habit state, private idea
-              notes, onboarding preferences, and breathing-session state are not submitted to Binmucker.
+              Audit details, your score, your IP address, and your email if you gave one are written to
+              the site&apos;s server logs. Vercel, which hosts the site, keeps those logs for a limited time.
+              Your IP address is also used to limit how many audits one visitor can run.
+            </p>
+            <p>
+              The audit can also save this to a database run by Upstash. An email saved there is deleted
+              after 90 days. A saved audit request has no automatic deletion date.
             </p>
           </section>
 
           <section>
-            <h2>6. Bitcoin Payments</h2>
+            <h2>3. Analytics</h2>
             <p>
-              Bitcoin transactions are processed on the Bitcoin network and are publicly visible on
-              the blockchain. Lightning Network payments via Strike are subject to Strike&apos;s privacy
-              policy. We do not collect or store your wallet information.
+              Vercel Web Analytics counts visits: the page, the site that linked to it, country, device
+              type, and browser. It does not use cookies.
             </p>
           </section>
 
           <section>
-            <h2>7. External Links</h2>
+            <h2>4. Cookies and browser storage</h2>
             <p>
-              This site contains links to external websites and services. We are not responsible for
-              the privacy practices or content of those sites. We encourage you to review the privacy
-              policies of any external site you visit.
+              Binmucker does not set cookies. A few features remember things in your browser, and
+              none of it is sent to the site:
+            </p>
+            <ul>
+              <li>Daily Desk: today&apos;s checked habits and your private idea note.</li>
+              <li>Breathe Better: whether you have seen the introduction.</li>
+              <li>Space Invaders: your high score and achievements.</li>
+            </ul>
+            <p>Clearing this site&apos;s data in your browser removes all of it.</p>
+          </section>
+
+          <section>
+            <h2>5. Other companies you may reach from here</h2>
+            <ul>
+              <li><strong>Medium</strong> hosts the photos in the daily posts. Opening a post with a photo loads it from Medium, which can see your IP address and may set its own cookie.</li>
+              <li><strong>YouTube</strong> plays the videos. It sees your visit when you play or open one.</li>
+              <li><strong>Strike</strong> and <strong>Ko-fi</strong> handle tips, and <strong>Amaze</strong> runs the merch shop. This site never sees your card or wallet details.</li>
+              <li><strong>Venice AI, Gemini, CrowdHealth, and Hostinger</strong> links include a referral code, so those companies know the visit came from here.</li>
+            </ul>
+            <p>
+              Each company follows its own privacy policy. Bitcoin payments sent on-chain are
+              permanently public on the blockchain.
             </p>
           </section>
 
           <section>
-            <h2>8. Children&apos;s Privacy</h2>
+            <h2>6. Children</h2>
             <p>
-              This site is not directed at children under 13. We do not knowingly collect personal
-              information from children. If you believe a child has provided us with personal
-              information, please contact us so we can remove it.
+              This site is not directed at children under 13, and we do not knowingly collect their
+              information. If you believe a child has sent us something, email us and we will remove it.
             </p>
           </section>
 
           <section>
-            <h2>9. Changes to This Policy</h2>
+            <h2>7. Questions, changes, and deletion</h2>
             <p>
-              We may update this Privacy Policy from time to time. Changes will be posted on this page
-              with an updated revision date. Your continued use of the site after changes constitutes
-              acceptance of the updated policy.
+              To ask about or delete something you sent through the audit, email{' '}
+              <a href="mailto:binmucker@proton.me">binmucker@proton.me</a>. If this policy changes, the
+              new version and its date will be posted here.
             </p>
-          </section>
-
-          <section>
-            <h2>10. Contact</h2>
-            <p>
-              If you have questions about this Privacy Policy, please email{' '}
-              <a href="mailto:binmucker@proton.me">
-                binmucker@proton.me
-              </a>.
-            </p>
-          </section>
-
-          <section>
-            <p>
-              Binmucker LLC &middot; Florida &middot; This policy is provided for informational
-              purposes and does not constitute legal advice.
-            </p>
+            <p>Binmucker LLC &middot; Florida</p>
           </section>
           </div>
         </div>

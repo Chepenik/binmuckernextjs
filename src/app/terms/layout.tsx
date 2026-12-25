@@ -2,17 +2,17 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
-  description: 'Terms of Service for Binmucker. The rules governing use of our website and services.',
+  description: 'Plain-language terms for the tools, writing, games, and links on binmucker.com.',
   alternates: { canonical: '/terms' },
   openGraph: {
     title: 'Terms of Service | Binmucker',
-    description: 'Terms of Service for Binmucker. The rules governing use of our website and services.',
+    description: 'Plain-language terms for the tools, writing, games, and links on binmucker.com.',
     url: 'https://www.binmucker.com/terms',
   },
   twitter: {
     card: 'summary',
     title: 'Terms of Service | Binmucker',
-    description: 'Terms of Service for Binmucker. The rules governing use of our website and services.',
+    description: 'Plain-language terms for the tools, writing, games, and links on binmucker.com.',
   },
 };
 

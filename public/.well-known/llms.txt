@@ -1,46 +1,7 @@
 # Binmucker
 
-> The personal internet home base of Conor Chepenik. Free tools, daily writing, Bitcoin and Lightning projects, and services priced in sats.
+> The personal internet home base of Conor Chepenik: free tools, daily writing, Bitcoin and Lightning projects, and a few games. Everything on the site is free to use.
 
-For full details see: https://binmucker.com/llms.txt
+The full, maintained version of this file is at https://www.binmucker.com/llms.txt
 
-## Quick Summary
-
-Binmucker.com is the personal site of Conor Chepenik featuring:
-- A 30-minute Bitcoin/AI/SEO consultation priced at 21,000 sats, paid via Lightning
-- Free AI-powered local business SEO audit (with premium tiers)
-- Free breathing exercise app (5 patterns, no account needed)
-- Browser-based Space Invaders game (5 levels, power-ups, endless mode)
-- Curated Bitcoin, Lightning, and music tools (Sound Money Mortgage, Nostr, Fortune Sats, RyRacer, GuitarGui, Bitcoin Coloring Book, Handwritten Letters)
-- Daily writing archive and long-form essays on the Binmucker blog, also at https://chepsblog.com (new posts appear on Medium first)
-
-## Homepage Sections (anchored)
-
-- `#built-by-me` — Built by Me
-- `#bitcoin-lightning` — Bitcoin & Lightning
-- `#writing` — Writing & Ideas
-- `#play-practice` — Play & Practice
-- `#picks-partners` — Picks & Partners (affiliates, disclosed)
-
-## Key Links
-
-- Home: https://binmucker.com
-- Services: https://binmucker.com/services
-- SEO Audit: https://binmucker.com/audit
-- Breathe Better: https://binmucker.com/breathe
-- Space Invaders: https://binmucker.com/space-invaders
-- Blog: https://binmucker.com/blog
-- RSS: https://binmucker.com/rss.xml
-- About: https://binmucker.com/about
-- Contact: https://binmucker.com/contact
-- Sitemap: https://binmucker.com/sitemap.xml
-
-## API
-
-- POST /api/audit — Run an SEO audit (JSON in/out)
-
-## Support / Value for Value
-
-- Ko-fi: https://ko-fi.com/chepenik
-- Lightning: https://strike.me/chepenik/
-- Bitcoin: bc1qfkpu72e6h58puah8m8cmjxhms4swdauzm30naglgm7au4n7ae24s6wvq2w
+Contact: binmucker@proton.me

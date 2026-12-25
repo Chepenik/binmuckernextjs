@@ -37,7 +37,6 @@ npm run test     # Run tests (Jest)
 | `/about` | About page |
 | `/blog` | Blog index with featured post and animated card grid |
 | `/blog/[slug]` | Individual blog posts (MDX) |
-| `/contact` | Contact form |
 
 ## Project Structure
 
@@ -94,7 +93,7 @@ See `.env.example` for required variables. Never commit `.env.local` or real API
 
 - Do not commit secrets or API keys. Use environment variables via `.env.local`.
 - `.env.local` is gitignored. `.env.example` contains only placeholder values.
-- If you discover a security issue, please open a GitHub issue or contact the maintainer directly.
+- If you discover a security issue, please email [binmucker@proton.me](mailto:binmucker@proton.me) instead of opening a public issue.
 
 ## License
 
@@ -108,3 +107,4 @@ The Binmucker name, logos, copy, visual design assets, and other brand/business 
 
 - [YouTube](https://www.youtube.com/@ConorChepenik)
 - [Medium](https://medium.com/@chepenikconor)
+- Email: [binmucker@proton.me](mailto:binmucker@proton.me)
