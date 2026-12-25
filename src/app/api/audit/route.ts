@@ -28,6 +28,10 @@ const MAX_LENGTHS = {
 // Paid tier: upgrade at vercel.com for gpt-5.4, claude-sonnet-4.6, etc.
 const AUDIT_MODEL = process.env.AUDIT_MODEL || 'openai/gpt-4o-mini';
 
+// Shown to visitors when the AI account needs attention; the cause goes to the logs.
+const UNAVAILABLE_MESSAGE =
+  'The audit is taking a break right now. Please try again later, or email binmucker@proton.me.';
+
 // Zod schema for structured audit report generation
 const auditReportSchema = z.object({
   overallScore: z.number().min(0).max(100).describe('Overall digital marketing score (0-100)'),
@@ -376,11 +380,8 @@ export async function POST(request: NextRequest) {
       await saveLead(lead);
 
       return NextResponse.json(
-        {
-          error: `The requested AI model (${AUDIT_MODEL}) requires paid credits. The free tier includes models like gpt-4o-mini. ` +
-                 'Contact the administrator to upgrade at vercel.com/ai or set AUDIT_MODEL=openai/gpt-4o-mini.'
-        },
-        { status: 402 },
+        { error: UNAVAILABLE_MESSAGE },
+        { status: 503 },
       );
     }
 
@@ -391,7 +392,7 @@ export async function POST(request: NextRequest) {
       await saveLead(lead);
 
       return NextResponse.json(
-        { error: 'AI service budget exceeded. Please contact the administrator.' },
+        { error: UNAVAILABLE_MESSAGE },
         { status: 503 },
       );
     }
