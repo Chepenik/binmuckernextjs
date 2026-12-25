@@ -2,17 +2,17 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'Privacy Policy for Binmucker. How we collect, use, and protect your information.',
+  description: 'What binmucker.com collects, where it goes, and how to have it deleted. No accounts, no ads, nothing sold.',
   alternates: { canonical: '/privacy' },
   openGraph: {
     title: 'Privacy Policy | Binmucker',
-    description: 'Privacy Policy for Binmucker. How we collect, use, and protect your information.',
+    description: 'What binmucker.com collects, where it goes, and how to have it deleted. No accounts, no ads, nothing sold.',
     url: 'https://www.binmucker.com/privacy',
   },
   twitter: {
     card: 'summary',
     title: 'Privacy Policy | Binmucker',
-    description: 'Privacy Policy for Binmucker. How we collect, use, and protect your information.',
+    description: 'What binmucker.com collects, where it goes, and how to have it deleted. No accounts, no ads, nothing sold.',
   },
 };
 
