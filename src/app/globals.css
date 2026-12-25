@@ -3102,7 +3102,8 @@ textarea.ui-field {
   line-height: 1.76;
 }
 
-.legal-body p + p { margin-top: 12px; }
+.legal-body p + p,
+.legal-body ul + p { margin-top: 14px; }
 .legal-body ul { margin: 14px 0 0 20px; list-style: disc; }
 .legal-body li + li { margin-top: 8px; }
 .legal-body strong { color: #e8e8eb; }
