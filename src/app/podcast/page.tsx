@@ -101,9 +101,9 @@ export default function PodcastPage() {
             <div className="ui-section-heading">
               <div>
                 <p className="route-eyebrow">The back catalog</p>
-                <h2 id="episodes">Every episode</h2>
+                <h2 id="episodes">Earlier episodes</h2>
               </div>
-              <p>{rest.length + 1} episodes</p>
+              <p>{rest.length + 1} episodes in all</p>
             </div>
             <div className="podcast-grid">
               {rest.map((episode) => (

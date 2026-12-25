@@ -23,7 +23,7 @@ const groups = [
     ],
   },
   {
-    title: 'Binmucker',
+    title: 'More',
     links: [
       { label: 'About Conor', href: '/about' },
       { label: 'Daily desk', href: '/#desk' },

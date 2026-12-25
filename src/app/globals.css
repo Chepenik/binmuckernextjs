@@ -812,15 +812,14 @@ a, button, input, select, textarea {
 
 .home-podcast-thumb {
   position: relative;
-  flex: 1;
-  min-height: 210px;
+  flex: none;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .home-podcast-thumb img {
   object-fit: cover;
-  object-position: 50% 28%;
   transition: transform 500ms cubic-bezier(0.2, 0.75, 0.2, 1);
 }
 
@@ -829,6 +828,7 @@ a, button, input, select, textarea {
 }
 
 .home-podcast-copy {
+  margin: auto 0;
   padding: 24px 32px 28px;
 }
 
@@ -2332,14 +2332,6 @@ a, button, input, select, textarea {
     align-items: center;
   }
 
-  .podcast-latest {
-    grid-template-columns: 1fr;
-  }
-
-  .podcast-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .about-story-grid {
     grid-template-columns: 1fr;
   }
@@ -2495,17 +2487,21 @@ a, button, input, select, textarea {
     padding: 22px 25px 26px;
   }
 
-  .podcast-grid {
-    grid-template-columns: 1fr;
-    gap: 34px;
-  }
-
-  .podcast-latest-copy {
-    padding: 24px;
-  }
-
   .about-facts {
     grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 76px;
+  }
+
+  .about-facts a {
+    display: flex;
+    padding: 14px 20px;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .about-facts strong {
+    font-size: 22px;
   }
 
   .about-shell {
@@ -3562,18 +3558,17 @@ textarea.ui-field {
 
 .podcast-latest {
   display: grid;
-  overflow: hidden;
-  grid-template-columns: 1.1fr 1fr;
-  align-items: stretch;
+  padding: 14px;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
 }
 
 .podcast-latest .podcast-thumb {
-  height: 100%;
-  min-height: 100%;
+  border-radius: 18px;
 }
 
 .podcast-latest-copy {
-  padding: 32px;
+  padding: 18px 22px 18px 34px;
 }
 
 .podcast-latest-copy h2 {
@@ -3761,6 +3756,27 @@ textarea.ui-field {
 .episode-body h2 {
   margin-top: 0;
   font-size: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .podcast-latest {
+    grid-template-columns: 1fr;
+  }
+
+  .podcast-latest-copy {
+    padding: 22px 12px 12px;
+  }
+
+  .podcast-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .podcast-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
 }
 
 /* ===== KEEP EXPLORING ===== */
