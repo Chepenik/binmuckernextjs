@@ -209,7 +209,7 @@ export function AuditResults({ report, onReset, businessName }: AuditResultsProp
               <p>
                 Tools I actually use when I build sites →{' '}
                 <a 
-                  href="/stack?utm_source=binmucker&utm_medium=referral&utm_campaign=audit_results"
+                  href="/stack"
                   className="ui-text-link"
                 >
                   My Stack

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { OG_IMAGE, OG_IMAGE_URL } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Breathe Practice',
+  title: { absolute: 'Guided Breathing Timer | Binmucker' },
   description: 'Interactive breathing timer with an animated visualization and five guided patterns. No account needed.',
   alternates: { canonical: '/breathe/practice' },
   openGraph: {

@@ -12,6 +12,8 @@ import {
 } from 'lucide-react';
 import { Header } from '@/app/components/Header';
 import { Footer } from '@/app/components/Footer';
+import { getEpisodes } from '@/lib/podcast';
+import { getDailyIndex } from '@/lib/writing';
 
 const principles = [
   {
@@ -38,6 +40,21 @@ const principles = [
 
 const projects = [
   {
+    title: 'RyRacer',
+    copy: 'A 3D combat racer in your browser. Practice for free, then race for the leaderboard with Lightning.',
+    href: 'https://ryracer.com',
+  },
+  {
+    title: 'Fortune Sats',
+    copy: 'A tiny Lightning ritual: send 100 sats and receive a line of wisdom.',
+    href: 'https://fortunesats.com',
+  },
+  {
+    title: 'GuitarGui',
+    copy: 'An open-source tuner, metronome, lesson space, and songbook for guitarists.',
+    href: 'https://guitargui.com',
+  },
+  {
     title: 'Free Local SEO Audit',
     copy: 'A practical review of how a local business appears across search, reviews, content, technical SEO, and AI discovery.',
     href: '/audit',
@@ -50,7 +67,7 @@ const projects = [
   {
     title: 'Sound Money Mortgage',
     copy: 'A mortgage calculator that adds time and Bitcoin opportunity cost to the usual monthly-payment view.',
-    href: 'https://soundmoneymortgage.com/',
+    href: 'https://mortgagecalculator-kappa.vercel.app',
   },
   {
     title: 'Breathe Better',
@@ -60,6 +77,12 @@ const projects = [
 ];
 
 export default function AboutPage() {
+  const facts = [
+    { value: getDailyIndex().length.toLocaleString('en-US'), label: 'posts in the archive, going back to 2020', href: '/blog' },
+    { value: String(getEpisodes().length), label: 'podcast episodes, each with chapters', href: '/podcast' },
+    { value: String(projects.length), label: 'projects to try, listed below', href: '#about-projects-title' },
+  ];
+
   return (
     <div className="home-page min-h-screen">
       <Header />
@@ -69,8 +92,8 @@ export default function AboutPage() {
             <p className="home-eyebrow">Conor Chepenik · the person behind Binmucker</p>
             <h1 id="about-title">I build small, useful things and write to understand why.</h1>
             <p>
-              Binmucker is my personal internet home base: part project shelf, part public notebook,
-              part daily desk, and part invitation to follow whatever I build next.
+              I&apos;m Conor Chepenik. Binmucker is my personal internet home base: part project shelf,
+              part podcast, part public notebook, and part invitation to follow whatever I build next.
             </p>
             <div className="home-hero-actions">
               <Link href="/#directory" className="home-primary-button">
@@ -81,6 +104,14 @@ export default function AboutPage() {
               </Link>
             </div>
           </section>
+
+          <ul className="about-facts" aria-label="Conor's work in numbers">
+            {facts.map((fact) => (
+              <li key={fact.label}>
+                <Link href={fact.href}><strong>{fact.value}</strong> <span>{fact.label}</span></Link>
+              </li>
+            ))}
+          </ul>
 
           <section className="about-story" aria-labelledby="story-title">
             <div className="about-section-heading">
@@ -94,6 +125,10 @@ export default function AboutPage() {
                   I committed to writing every day, whether I felt inspired or not. That practice
                   became the foundation for the tools, books, experiments, and ideas collected here.
                   Writing forces clarity; building tests whether the clarity survives contact with reality.
+                </p>
+                <p>
+                  I also host <Link href="/podcast" className="underline underline-offset-4">The Conor Chepenik Podcast</Link>,
+                  where I sit down with the people building Bitcoin, Lightning, Nostr, and open-source AI.
                 </p>
                 <p>
                   New posts go up on{' '}
@@ -151,7 +186,7 @@ export default function AboutPage() {
                 );
 
                 return external ? (
-                  <a key={project.title} href={project.href} target="_blank" rel="noopener noreferrer">{content}</a>
+                  <a key={project.title} href={project.href} target="_blank" rel="noopener">{content}</a>
                 ) : (
                   <Link key={project.title} href={project.href}>{content}</Link>
                 );

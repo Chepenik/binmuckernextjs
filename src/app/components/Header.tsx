@@ -7,9 +7,9 @@ import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 
 const links = [
-  { label: 'Projects', href: '/#directory' },
+  { label: 'Podcast', href: '/podcast' },
   { label: 'Writing', href: '/blog' },
-  { label: 'Daily desk', href: '/#desk' },
+  { label: 'Projects', href: '/#directory' },
   { label: 'Stack', href: '/stack' },
   { label: 'About', href: '/about' },
 ];
