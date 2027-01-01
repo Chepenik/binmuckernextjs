@@ -1,5 +1,8 @@
 import * as cheerio from 'cheerio';
 import type { HtmlScrapeResult, JsonLdData, HeadingStructure } from '@/types/scraper';
+import { MAX_HTML_BYTES, readHtmlBody } from './scraper-html-body';
+
+export { MAX_HTML_BYTES, readHtmlBody } from './scraper-html-body';
 
 const HTML_FETCH_TIMEOUT = 10000;
 
@@ -21,7 +24,7 @@ export async function scrapeHtml(url: string): Promise<HtmlScrapeResult> {
       throw new Error(`HTTP ${response.status}`);
     }
 
-    const html = await response.text();
+    const html = await readHtmlBody(response, MAX_HTML_BYTES);
     const $ = cheerio.load(html);
 
     const title = $('title').first().text().trim() || null;
